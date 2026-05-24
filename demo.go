@@ -2,16 +2,16 @@ package main
 
 import "fmt"
 
-func main() {
-	mp := map[uint]uint{}
-	n := uint(100)
-
-	for number := uint(1); number <= n; number++ {
-		for d := uint(1); d <= 5; d++ {
-			if number%d == 0 {
-				mp[d]++
-			}
-		}
+func sum(nums ...int) (s int, s2 int) {
+	for _, value := range nums {
+		s += value
+		s2 += 2 * value
 	}
-	fmt.Println(mp)
+
+	return
+}
+
+func main() {
+	s, s2 := sum([]int{1, 2, 3, 4, 5}...)
+	fmt.Println(s, s2)
 }
