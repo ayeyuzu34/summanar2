@@ -3,12 +3,9 @@ package main
 import "fmt"
 
 func main() {
-	a := "h"
+	str := "hello world"
 
-	switch a {
-	case "a", "b", "c":
-		fmt.Println("a is a, b, or c")
-	default:
-		fmt.Println("default")
+	for _, char := range str {
+		fmt.Printf("%c", char)
 	}
 }
