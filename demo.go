@@ -3,11 +3,15 @@ package main
 import "fmt"
 
 func main() {
-	sl := []string{"hello", "world", "hi"}
-	test(sl)
-	fmt.Println(sl)
-}
+	mp := map[uint]uint{}
+	n := uint(100)
 
-func test(arr []string) {
-	arr[0] = "changed this"
+	for number := uint(1); number <= n; number++ {
+		for d := uint(1); d <= 5; d++ {
+			if number%d == 0 {
+				mp[d]++
+			}
+		}
+	}
+	fmt.Println(mp)
 }
