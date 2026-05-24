@@ -1,12 +1,18 @@
 package main
 
-import (
-	"fmt"
-	"strconv"
-)
+import "fmt"
+
+// "fmt"
 
 func main() {
-	x := "100011000"
-	y, err := strconv.ParseInt(x, 2, 0)
-	fmt.Println(y, err)
+	x := 2
+	if x < 3 {
+		fmt.Println("true")
+	} else if x > 4 {
+		fmt.Println("false")
+	} else if x > 7 {
+		fmt.Println("false")
+	} else {
+		fmt.Println("stop")
+	}
 }
