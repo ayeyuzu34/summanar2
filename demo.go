@@ -2,17 +2,13 @@ package main
 
 import "fmt"
 
-// "fmt"
-
 func main() {
-	x := 2
-	if x < 3 {
-		fmt.Println("true")
-	} else if x > 4 {
-		fmt.Println("false")
-	} else if x > 7 {
-		fmt.Println("false")
-	} else {
-		fmt.Println("stop")
+	a := "h"
+
+	switch a {
+	case "a", "b", "c":
+		fmt.Println("a is a, b, or c")
+	default:
+		fmt.Println("default")
 	}
 }
