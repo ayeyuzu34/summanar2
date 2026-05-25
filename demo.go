@@ -2,16 +2,18 @@ package main
 
 import "fmt"
 
-func sum(nums ...int) (s int, s2 int) {
-	for _, value := range nums {
-		s += value
-		s2 += 2 * value
-	}
+type Sport struct {
+	name     string
+	position string
+}
 
-	return
+type Person struct {
+	name     string
+	age      uint
+	favSport []Sport
 }
 
 func main() {
-	s, s2 := sum([]int{1, 2, 3, 4, 5}...)
-	fmt.Println(s, s2)
+	p1 := Person{name: "Tim", age: 23, favSport: []Sport{{"Soccer", "D"}}}
+	fmt.Println(p1.favSport[0].position)
 }
