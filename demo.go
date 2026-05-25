@@ -1,15 +1,17 @@
 package main
 
-func test(pointerSlice *[]*int) {
-	values := *pointerSlice
+import (
+	"fmt"
+)
 
-	for _, value := range values {
-		*value
-	}
+func r(ch chan bool) {
+	<-ch
 }
 
 func main() {
-	a := 1
-	b := 2
-	values := &[]*int{&a, &b}
+	ch := make(chan bool)
+	go r(ch)
+	ch <- true
+	ch <- true
+	fmt.Println("Done")
 }
