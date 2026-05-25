@@ -1,44 +1,25 @@
 package main
 
-import "fmt"
+import (
+	"errors"
+	"fmt"
+)
 
-type Shape interface {
-	getPerimeter() uint
-}
+func divide(a int, b int) (int, error) {
+	if b == 0 {
+		return 0, errors.New("division by 0")
+	}
 
-type Square struct {
-	width uint
-}
-
-func (s Square) getPerimeter() uint {
-	return 4 * s.width
-}
-
-type Triangle struct {
-	a uint
-	b uint
-	c uint
-}
-
-func (t Triangle) getPerimeter() uint {
-	return t.a + t.b + t.c
-}
-
-func (t Triangle) getSides() []uint {
-	return []uint{t.a, t.b, t.c}
-}
-
-func isEvenPerimeter(shape Shape) bool {
-	return shape.getPerimeter()%2 == 0
+	return a / b, nil
 }
 
 func main() {
-	var shapes []Shape = []Shape{Triangle{1, 2, 3}, Square{10}}
-	parimeters := uint(0)
+	result, err := divide(1, 0)
+	fmt.Println(result, err)
 
-	for _, shape := range shapes {
-		parimeters += shape.getPerimeter()
+	if err != nil {
+		fmt.Println("error occurred")
+	} else {
+		fmt.Println(result)
 	}
-
-	fmt.Println(parimeters)
 }
